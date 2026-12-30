@@ -1,0 +1,35 @@
+version: 1
+project:
+  name: "Pro-p Anabelian Geometry of Number Fields with a Complex Prime via p-adic Schanuel (arXiv:2612.29355v1)"
+  description: >-
+    Lean 4 (v4.34.1, Mathlib d13f23b7) bridge eliminating Conjecture 4.1 (the weak p-adic Schanuel
+    conjecture) from Ryoji Shimizu's arXiv:2612.29355v1 via OpenAI's MIT-verified p-adic logarithms
+    and p-adic Schanuel theorems (openai/math@0364b3e0), and fully formalizing Shimizu's Section 4
+    algebraic-independence and degree-one support lemmas (Lemmas 4.2 and 4.3) in Mathlib.
+  license: Apache-2.0
+authors:
+  - name: "Magicalliuning"
+    github: "Magicalliuning"
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - "11R32"
+    - "11J81"
+    - "11S20"
+    - "14H30"
+sources:
+  - title: "The pro-p anabelian geometry of number fields with a complex prime"
+    authors:
+      - name: "Ryoji Shimizu"
+    identifier: "arXiv:2612.29355v1"
+    location: "Conjecture 4.1, Lemma 4.2, Lemma 4.3, Theorems A–B, Corollaries C–E"
+    relationship: formalizes
+related_formalizations:
+  - name: "openai/math (PadicLogarithms & PadicSchanuel)"
+    url: "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/PadicLogarithms.lean"
+    relationship: builds-on
+automation:
+  methods:
+    - ai-assisted
+  notes: "Lean 4.34.1 formalization verified with -DautoImplicit=false -DwarningAsError=true and #guard_msgs axiom audit."
