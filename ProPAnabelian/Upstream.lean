@@ -1,8 +1,13 @@
-import Mathlib.NumberTheory.Padics.Complex
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.RingTheory.Kaehler.Basic
-import Mathlib.Analysis.Normed.Algebra.Exponential
-import Mathlib.FieldTheory.AlgebraicClosure
+module
+
+public import Mathlib.NumberTheory.Padics.Complex
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.Kaehler.Basic
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+public import Mathlib.FieldTheory.AlgebraicClosure
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 
 /-!
 # Upstream Signatures for `arXiv:2612.29355v1` (`C05`)
@@ -17,6 +22,9 @@ declarations from `openai/math` (`0364b3e06d1c3b91010358658966a9ae79491f15`):
 Also records Conjecture 4.1 (`WeakPadicSchanuel`) from Ryoji Shimizu,
 *The pro-p anabelian geometry of number fields with a complex prime* (`arXiv:2612.29355v1`).
 -/
+
+
+@[expose] public section
 
 noncomputable section
 
@@ -97,3 +105,4 @@ def StrongWeakPadicSchanuel (p : ℕ) [Fact p.Prime] : Prop :=
     AlgebraicIndependent (cpAlg p) (log ∘ a)
 
 end ProPAnabelian
+end

@@ -1,35 +1,129 @@
-version: 1
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
 project:
-  name: "Pro-p Anabelian Geometry of Number Fields with a Complex Prime via p-adic Schanuel (arXiv:2612.29355v1)"
+  name: "Pro-p Anabelian Geometry of Number Fields with a Complex Prime via p-adic Schanuel"
   description: >-
-    Lean 4 (v4.34.1, Mathlib d13f23b7) bridge eliminating Conjecture 4.1 (the weak p-adic Schanuel
-    conjecture) from Ryoji Shimizu's arXiv:2612.29355v1 via OpenAI's MIT-verified p-adic logarithms
-    and p-adic Schanuel theorems (openai/math@0364b3e0), and fully formalizing Shimizu's Section 4
-    algebraic-independence and degree-one support lemmas (Lemmas 4.2 and 4.3) in Mathlib.
-  license: Apache-2.0
-authors:
-  - name: "Magicalliuning"
-    github: "Magicalliuning"
+    Self-contained pure-Mathlib Lean 4 formalization eliminating Conjecture 4.1 (Weak p-adic Schanuel) from Ryoji Shimizu (arXiv:2612.29355v1) via OpenAI's MIT-verified p-adic logarithms and p-adic Schanuel theorems taken as explicit Prop hypotheses, together with full pure-Mathlib formalizations of Section 4 Lemmas 4.2 and 4.3.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
 classification:
   arxiv:
-    - math.NT
+    - "math.NT"
   msc2020:
     - "11R32"
     - "11J81"
     - "11S20"
     - "14H30"
+
 sources:
   - title: "The pro-p anabelian geometry of number fields with a complex prime"
     authors:
-      - name: "Ryoji Shimizu"
-    identifier: "arXiv:2612.29355v1"
-    location: "Conjecture 4.1, Lemma 4.2, Lemma 4.3, Theorems A–B, Corollaries C–E"
-    relationship: formalizes
+      - "Ryoji Shimizu"
+    id: "https://arxiv.org/abs/2612.29355"
+    type: "paper"
+    location: "Conjecture 4.1, Lemma 4.2, Lemma 4.3"
+    relationship: "formalizes"
+    note: "Discharges Conjecture 4.1 from PadicLogarithmsStatement and proves Lemmas 4.2 and 4.3 in Mathlib."
+
 related_formalizations:
-  - name: "openai/math (PadicLogarithms & PadicSchanuel)"
-    url: "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/PadicLogarithms.lean"
-    relationship: builds-on
+  - id: "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/PadicLogarithms.lean"
+    relationship: "builds-on"
+    note: "Upstream p-adic logarithm and p-adic Schanuel statements match openai/math verbatim."
+
+status:
+  scope: >-
+    Proves Conjecture 4.1 discharge, exp-disk algebraic independence, norm-one torsion log-relation lemma, Lemma 4.2, and Lemma 4.3 with zero sorry and zero custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "ProPAnabelian.weakPadicSchanuel_of_padicLogarithms"
+      file: "ProPAnabelian/WeakPadicSchanuel.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "ProPAnabelian.algebraicIndependent_expDisk_of_padicSchanuel"
+      file: "ProPAnabelian/WeakPadicSchanuel.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "ProPAnabelian.log_linear_relation_of_norm_one_torsion"
+      file: "ProPAnabelian/LogIndependence.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "ProPAnabelian.lemma_4_2_log_independence"
+      file: "ProPAnabelian/LogIndependence.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "ProPAnabelian.lemma_4_3_degree_one_supports"
+      file: "ProPAnabelian/LogIndependence.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
 automation:
   methods:
-    - ai-assisted
-  notes: "Lean 4.34.1 formalization verified with -DautoImplicit=false -DwarningAsError=true and #guard_msgs axiom audit."
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 formalization verified with Lean 4.35.0, lake comparator, NanoDa, and con-ron."
+  notes: "Human-directed specification and audit with AI-assisted Lean proof construction."
+
+fidelity:
+  divergences: >-
+    Takes PadicSchanuelStatement, PadicLogarithmsStatement, and PadicLogRelationIdealStatement as explicit Prop hypotheses; formalizes Section 4 rather than the full anabelian reconstruction theorems A-B.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified locally with scripts/check-lean-sources.py, formalization.yaml v0.4 JSON schema,
+    lake env printenv, Lean 4.35.0 (-DwarningAsError=true -DautoImplicit=false), and lake comparator
+    with NanoDa and con-ron external kernels.
+
+alignment:
+  namespace: "ProPAnabelian"
+  statements:
+    - source: "Shimizu (arXiv:2612.29355v1), Conjecture 4.1"
+      lean: "ProPAnabelian.weakPadicSchanuel_of_padicLogarithms"
+      module: "Challenge"
+      status: "proved"
+      note: "Eliminates Conjecture 4.1 from PadicLogarithmsStatement."
+    - source: "Shimizu (arXiv:2612.29355v1), Lemma 4.2"
+      lean: "ProPAnabelian.lemma_4_2_log_independence"
+      module: "Challenge"
+      status: "proved"
+      note: "Algebraic independence of p-adic logarithms of valuation-separated units."
+    - source: "Shimizu (arXiv:2612.29355v1), Lemma 4.3"
+      lean: "ProPAnabelian.lemma_4_3_degree_one_supports"
+      module: "Challenge"
+      status: "proved"
+      note: "Degree-one prime supports across field embeddings."
+
+acknowledgements: >-
+  Built on Mathlib4; upstream p-adic transcendence signatures aligned with openai/math.

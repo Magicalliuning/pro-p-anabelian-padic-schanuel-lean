@@ -1,6 +1,6 @@
 {
-  "challenge_module": "ProPAnabelian.Upstream",
-  "solution_module": "ProPAnabelian",
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
   "theorem_names": [
     "ProPAnabelian.weakPadicSchanuel_of_padicLogarithms",
     "ProPAnabelian.algebraicIndependent_expDisk_of_padicSchanuel",
@@ -8,10 +8,10 @@
     "ProPAnabelian.lemma_4_2_log_independence",
     "ProPAnabelian.lemma_4_3_degree_one_supports"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
-    "Classical.choice",
-    "Quot.sound"
-  ],
-  "enable_nanoda": false
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

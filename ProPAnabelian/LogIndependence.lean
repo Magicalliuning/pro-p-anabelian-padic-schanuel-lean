@@ -1,7 +1,9 @@
-import ProPAnabelian.WeakPadicSchanuel
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+module
+
+public import ProPAnabelian.WeakPadicSchanuel
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 
 /-!
 # Shimizu's Section 4 Lemmas (`arXiv:2612.29355v1`)
@@ -23,6 +25,9 @@ Ryoji Shimizu, *The pro-p anabelian geometry of number fields with a complex pri
    `τ(a)` for distinct embeddings `τ : K →ₐ[ℚ] F` have nonempty, pairwise disjoint supports
    in `F`, all lying above `q`.
 -/
+
+
+public section
 
 noncomputable section
 
@@ -950,3 +955,4 @@ theorem lemma_4_3_degree_one_supports
     exact mul_right_cancel₀ hτ1_den_ne heq_mul
 
 end ProPAnabelian
+end

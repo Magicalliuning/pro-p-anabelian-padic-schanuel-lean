@@ -1,4 +1,6 @@
-import ProPAnabelian.Upstream
+module
+
+public import ProPAnabelian.Upstream
 
 /-!
 # Elimination of Shimizu's Conjecture 4.1 (`WeakPadicSchanuel`)
@@ -11,6 +13,9 @@ Proves Conjecture 4.1 of Shimizu (`arXiv:2612.29355v1`) from both MIT-verified
    `ℚ`-linearly independent elements `z_1, ..., z_m` on the `p`-adic exponential disk
    with algebraic exponentials directly from `PadicSchanuelStatement`.
 -/
+
+
+public section
 
 noncomputable section
 
@@ -179,3 +184,4 @@ theorem algebraicIndependent_expDisk_of_padicSchanuel
   exact htb.1.map' (f := L.val) L.val.injective
 
 end ProPAnabelian
+end
